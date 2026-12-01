@@ -12,7 +12,7 @@ git clone https://github.com/belal-the-eagle/web-buster.git
 cd web-buster
 pip install -r requirements.txt
 chmod +x Tool.py
-./Tool.py
+./Tool.py```
 ## example
 python3 Tool.py http://<TARGET_IP> wordlist.txt
 ## Screenshot
