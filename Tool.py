@@ -29,12 +29,15 @@ def main():
          for line in lines:
              word = line.strip()
              full_url = url+"/"+word
-             response = requests.get(full_url)
-             if response.status_code == "200":
-                print(f"{Fore.GREEN}URL.{x} {response.status_code} OK | {full_url}{Style.RESET_ALL}")
-             else :
-                  print(f"{Fore.RED}URL.{x} {response.status_code} | {full_url}{Style.RESET_ALL}")  
-             x =+1
+             try:
+                response = requests.get(full_url,timeout=5)
+                if response.status_code == 200:
+                   print(f"{Fore.GREEN}URL.{x} {response.status_code} OK | {full_url}{Style.RESET_ALL}")
+                else :
+                   print(f"{Fore.RED}URL.{x} {response.status_code} | {full_url}{Style.RESET_ALL}")  
+             except Exception:
+                 pass
+             x +=1
 if __name__=="__main__":
    banner()
    main()
